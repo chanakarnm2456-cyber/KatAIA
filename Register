@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กรอกข้อมูลเพื่อสมัครประกัน AIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark navy/black hero band over a light form column; gold marks progress, focus and the main action */
+:root{
+  --navy:#0b1e3f;
+  --black:#060b16;
+  --gold:#c9a24a;
+  --gold-d:#8a6618;
+  --bg:#f3f5f9;
+  --card:#ffffff;
+  --ink:#0f1a2e;
+  --muted:#5a6479;
+  --line:#dde2ec;
+  --brand:#0b1e3f;
+  --brand-ink:#ffffff;
+  --soft:#fbf6e6;
+  --err:#b3261e;
+  --display:"Kanit","Noto Sans Thai",system-ui,sans-serif;
+  --body:"Noto Sans Thai",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.hero{background:radial-gradient(120% 140% at 85% 0%,#17356b 0%,var(--navy) 45%,var(--black) 100%);border-bottom:3px solid var(--gold);color:#fff}
+.hero-in{max-width:720px;margin:0 auto;padding:30px 16px 34px}
+.brand{font-family:var(--display);font-weight:600;letter-spacing:.28em;color:var(--gold);font-size:14px;display:flex;align-items:center;gap:12px}
+.brand::before{content:"";width:28px;height:2px;background:var(--gold)}
+.tag{font-size:13px;color:#aab6cf;margin:6px 0 0;letter-spacing:.04em}
+h1{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.25;margin:22px 0 10px;text-wrap:balance}
+.lead{color:#c3cde2;margin:0;max-width:56ch}
+.lead .star{color:var(--gold)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+.steps{display:flex;align-items:center;gap:12px;margin:-18px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(11,30,63,.12)}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:14px;background:var(--line);color:var(--muted)}
+.dot.on{background:var(--navy);color:var(--gold)}
+.bar{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.bar.on{background:var(--gold)}
+.stepname{font-size:14px;color:var(--muted);margin:0 0 14px}
+.stepname b{color:var(--ink);font-family:var(--display);font-weight:500}
+fieldset{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:14px;padding:18px 20px 8px;margin:0 0 18px;box-shadow:0 2px 10px rgba(11,30,63,.05)}
+legend{font-family:var(--display);font-weight:500;font-size:17px;padding:0 8px;color:var(--navy);display:flex;align-items:center;gap:8px}
+legend::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.full{grid-column:1/-1}
+@media (max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
+label,.lab{font-size:14px;font-weight:500;color:var(--ink)}
+.req::after{content:" *";color:var(--gold-d)}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+input,select,textarea{
+  font:inherit;color:var(--ink);background:#fff;border:1px solid #c8cfdd;
+  border-radius:10px;padding:10px 12px;width:100%;min-height:46px
+}
+textarea{min-height:76px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8f99ad}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(201,162,74,.45)}
+button:focus-visible,.choice input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[readonly]{background:#eef1f6}
+.err{display:none;font-size:13px;color:var(--err)}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{display:flex;align-items:center;gap:8px;border:1px solid #c8cfdd;background:#fff;border-radius:10px;padding:8px 16px;min-height:46px;cursor:pointer}
+.choice input{width:auto;min-height:0;margin:0;accent-color:var(--navy)}
+.choice:has(input:checked){border-color:var(--gold);background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.sub{margin-top:8px}
+.hidden{display:none!important}
+.bene{display:grid;grid-template-columns:1fr 110px;gap:10px;margin-bottom:10px}
+.bene .n{font-size:13px;color:var(--muted);grid-column:1/-1;margin-bottom:-4px}
+.life{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin-bottom:12px}
+@media (max-width:560px){.life{grid-template-columns:1fr}}
+.same{margin:-4px 0 12px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+button{font:inherit;font-weight:600;border-radius:12px;padding:12px 22px;min-height:50px;cursor:pointer;border:1px solid var(--navy)}
+.primary{flex:1;background:linear-gradient(180deg,#d9b560,#b88f35);color:var(--black);border-color:#a8822c;font-family:var(--display);font-size:17px;letter-spacing:.02em;box-shadow:0 4px 14px rgba(184,143,53,.35)}
+.primary:hover{filter:brightness(1.05)}
+.ghost{background:#fff;color:var(--navy)}
+.consent{display:flex;gap:10px;align-items:flex-start;padding:4px 0 14px;font-size:14px}
+.consent input{width:22px;min-height:22px;margin-top:3px;flex:none;accent-color:var(--navy)}
+.result{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px}
+.result h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0 0 6px;color:var(--navy)}
+.result .lead{color:var(--muted)}
+pre{white-space:pre-wrap;word-break:break-word;background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:14px;font:inherit;font-size:14px;max-height:340px;overflow:auto;margin:14px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.check{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:28px;margin-bottom:14px;border:2px solid var(--gold)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+footer{margin-top:28px;padding:22px 18px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--black));border-bottom:3px solid var(--gold);text-align:center;color:#c3cde2}
+footer .who{font-family:var(--display);font-weight:500;color:#fff}
+footer a{color:var(--gold);font-family:var(--display);font-weight:600;font-size:24px;text-decoration:none;letter-spacing:.04em}
+footer small{display:block;color:#93a1bf;margin-top:4px}
+@media (prefers-reduced-motion:no-preference){.pane{animation:in .25s ease}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-in">
+  <div class="brand">T-WEALTH</div>
+  <p class="tag">ให้เงินทำงาน เราไปใช้ชีวิต</p>
+  <h1>ขอบคุณสำหรับความไว้ใจ</h1>
+  <p class="lead">กรอกข้อมูลใบสมัครเพื่อส่งข้อมูลเข้าบริษัท ใช้เวลาประมาณ 3–5 นาที มี 2 หน้า ช่องที่มี <span class="star">*</span> จำเป็นต้องกรอก</p>
+</div></div>
+<div class="wrap">
+<div class="steps" id="steps" aria-hidden="true"><span class="dot on" id="p1">1</span><span class="bar" id="bar"></span><span class="dot" id="p2">2</span></div>
+<p class="stepname" id="stepname"><b>หน้า 1 จาก 2</b> · ข้อมูลส่วนตัวและการติดต่อ</p>
+
+<form id="form" novalidate autocomplete="on">
+
+<!-- ================= PAGE 1 ================= -->
+<div class="pane" id="page1">
+<fieldset>
+  <legend>ข้อมูลส่วนตัว</legend>
+  <div class="grid">
+    <div class="f full" data-f="name"><label class="req" for="name">ชื่อ นามสกุล (ภาษาไทย)</label><input id="name" name="name" autocomplete="name" placeholder="ตามบัตรประชาชน"><span class="err">กรุณากรอกชื่อ นามสกุล</span></div>
+    <div class="f full" data-f="name_en"><label class="req" for="name_en">ชื่อ นามสกุล (ภาษาอังกฤษ)</label><input id="name_en" name="name_en" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="ตามบัตรประชาชน"><span class="err">กรุณากรอกชื่อ นามสกุล เป็นตัวอักษรภาษาอังกฤษ</span></div>
+    <div class="f" data-f="dob"><label class="req" for="dob">วันเกิด</label><input id="dob" name="dob" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538"><span class="err">วันเกิดไม่ถูกต้อง พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538</span></div>
+    <div class="f" data-f="cid"><label class="req" for="cid">เลขที่บัตรประชาชน</label><input id="cid" name="cid" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="x-xxxx-xxxxx-xx-x"><span class="err">เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก</span></div>
+    <div class="f" data-f="occupation"><label class="req" for="occupation">อาชีพ</label><input id="occupation" name="occupation" autocomplete="organization-title"><span class="err">กรุณากรอกอาชีพ</span></div>
+    <div class="f" data-f="income"><label class="req" for="income">รายได้เฉลี่ยต่อปี (บาท)</label><input id="income" name="income" inputmode="numeric" placeholder="เช่น 600,000"><span class="err">กรุณากรอกรายได้เฉลี่ยต่อปี</span></div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>การติดต่อ</legend>
+  <div class="grid">
+    <div class="f" data-f="phone"><label class="req" for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"><span class="err">กรุณากรอกเบอร์โทร</span></div>
+    <div class="f" data-f="email"><label class="req" for="email">อีเมล</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">อีเมลไม่ถูกต้อง</span></div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>ที่อยู่</legend>
+  <div class="f" data-f="addr_id"><label class="req" for="addr_id">ที่อยู่ตามบัตรประชาชน</label><textarea id="addr_id" name="addr_id"></textarea><span class="err">กรุณากรอกที่อยู่</span></div>
+  <label class="choice same" for="same"><input type="checkbox" id="same"> ที่อยู่ปัจจุบันเหมือนที่อยู่ตามบัตร</label>
+  <div class="f" data-f="addr_now"><label class="req" for="addr_now">ที่อยู่ปัจจุบัน</label><textarea id="addr_now" name="addr_now"></textarea><span class="err">กรุณากรอกที่อยู่ปัจจุบัน</span></div>
+  <div class="f" data-f="addr_work"><label class="req" for="addr_work">ที่อยู่ที่ทำงาน</label><textarea id="addr_work" name="addr_work" placeholder="ชื่อบริษัท / สถานที่ทำงาน และที่อยู่"></textarea><span class="err">กรุณากรอกที่อยู่ที่ทำงาน</span></div>
+</fieldset>
+
+<fieldset>
+  <legend>คู่สมรส</legend>
+  <p class="hint" style="margin:0 0 12px">ถ้าไม่มี ข้ามได้เลย</p>
+  <div class="grid">
+    <div class="f"><label for="sp_name">ชื่อคู่สมรส</label><input id="sp_name" name="sp_name"></div>
+    <div class="f" data-f="sp_dob"><label for="sp_dob">วันเกิดคู่สมรส</label><input id="sp_dob" name="sp_dob" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538"><span class="err">วันเกิดไม่ถูกต้อง พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538</span></div>
+  </div>
+</fieldset>
+
+<div class="nav"><button type="button" class="primary" id="next">ถัดไป</button></div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="pane hidden" id="page2">
+<fieldset>
+  <legend>บัญชีรับเงิน</legend>
+  <div class="grid">
+    <div class="f" data-f="bank"><label class="req" for="bank">ธนาคาร</label>
+      <select id="bank" name="bank"><option value="">เลือกธนาคาร</option>
+        <option>กสิกรไทย</option><option>ไทยพาณิชย์</option><option>กรุงเทพ</option><option>กรุงไทย</option><option>กรุงศรีอยุธยา</option><option>ทหารไทยธนชาต (ttb)</option><option>ออมสิน</option><option>ซีไอเอ็มบี ไทย</option><option>ยูโอบี</option><option>อื่น ๆ</option>
+      </select><span class="err">กรุณาเลือกธนาคาร</span></div>
+    <div class="f" data-f="acct"><label class="req" for="acct">เลขบัญชี</label><input id="acct" name="acct" inputmode="numeric" autocomplete="off"><span class="err">กรุณากรอกเลขบัญชี</span></div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>ผู้รับผลประโยชน์</legend>
+  <p class="hint" style="margin:0 0 12px">ใส่ได้สูงสุด 4 คน ต้องมีอย่างน้อย 1 คน</p>
+  <div id="benes"></div>
+  <span class="err" id="bene-err" style="margin-bottom:12px">กรุณากรอกชื่อและอายุผู้รับผลประโยชน์อย่างน้อย 1 คน</span>
+</fieldset>
+
+<fieldset>
+  <legend>ประวัติการทำประกัน</legend>
+  <div class="f" data-f="ins"><span class="lab req">เคยมีประกันมาก่อนหรือไม่</span>
+    <div class="choices" role="radiogroup" aria-label="เคยมีประกัน">
+      <label class="choice"><input type="radio" name="ins" value="เคย"> เคย</label>
+      <label class="choice"><input type="radio" name="ins" value="ไม่เคย"> ไม่เคย</label>
+    </div><span class="err">กรุณาเลือก</span>
+  </div>
+  <div class="f sub hidden" id="ins_box" data-f="ins_where"><label for="ins_where">ทำที่ไหนบ้าง</label><textarea id="ins_where" name="ins_where" placeholder="ชื่อบริษัท และประเภทประกัน"></textarea></div>
+</fieldset>
+
+<fieldset>
+  <legend>สุขภาพ</legend>
+  <div class="grid">
+    <div class="f" data-f="height"><label class="req" for="height">ส่วนสูง (ซม.)</label><input id="height" name="height" inputmode="decimal"><span class="err">กรุณากรอกส่วนสูง</span></div>
+    <div class="f" data-f="weight"><label class="req" for="weight">น้ำหนัก (กก.)</label><input id="weight" name="weight" inputmode="decimal"><span class="err">กรุณากรอกน้ำหนัก</span></div>
+  </div>
+  <div class="f" data-f="health"><span class="lab req">เคยมีโรคประจำตัว เคยผ่าตัด หรือเคยเจ็บป่วยรุนแรงหรือไม่</span>
+    <div class="choices" role="radiogroup" aria-label="ประวัติสุขภาพ">
+      <label class="choice"><input type="radio" name="health" value="เคย"> เคย</label>
+      <label class="choice"><input type="radio" name="health" value="ไม่เคย"> ไม่เคย</label>
+    </div><span class="err">กรุณาเลือก</span>
+  </div>
+  <div class="sub hidden" id="health_box">
+    <div class="f" data-f="health_what"><label for="health_what">โรค / การผ่าตัด / อาการ</label><textarea id="health_what" name="health_what" placeholder="เช่น ชื่อโรค ปีที่เป็น อาการปัจจุบัน"></textarea></div>
+    <div class="f" data-f="health_hosp"><label for="health_hosp">รักษาที่โรงพยาบาลไหน</label><input id="health_hosp" name="health_hosp"></div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>บุหรี่ แอลกอฮอล์ สารเสพติด</legend>
+  <div class="life"><label for="smoke">บุหรี่</label><select id="smoke" name="smoke"><option>ไม่สูบ</option><option>เคยสูบ แต่เลิกแล้ว</option><option>สูบบางครั้ง</option><option>สูบประจำ</option></select></div>
+  <div class="life"><label for="alc">เหล้า / แอลกอฮอล์</label><select id="alc" name="alc"><option>ไม่ดื่ม</option><option>ดื่มสังสรรค์บางครั้ง</option><option>ดื่มประจำ</option></select></div>
+  <div class="life"><label for="drug">สารเสพติด</label><select id="drug" name="drug"><option>ไม่เคย</option><option>เคย แต่เลิกแล้ว</option><option>ปัจจุบันยังใช้</option></select></div>
+  <div class="f"><label for="life_note">รายละเอียดเพิ่มเติม (ถ้ามี)</label><input id="life_note" name="life_note" placeholder="เช่น สูบวันละกี่มวน หรือเลิกมาแล้วกี่ปี"></div>
+</fieldset>
+
+<label class="consent" for="consent"><input type="checkbox" id="consent"><span>ข้าพเจ้ายืนยันว่าข้อมูลทั้งหมดเป็นความจริง และยินยอมให้ตัวแทนนำข้อมูลนี้ไปใช้เพื่อดำเนินการสมัครประกันกับบริษัท</span></label>
+<span class="err" id="consent-err" style="margin:-8px 0 12px">กรุณาติ๊กยืนยันก่อนส่ง</span>
+
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+<span class="err" id="send-err" role="alert" style="margin:0 0 10px"></span>
+<div class="nav">
+  <button type="button" class="ghost" id="back">ย้อนกลับ</button>
+  <button type="submit" class="primary" id="submit">ส่งใบสมัคร</button>
+</div>
+</div>
+</form>
+
+<!-- ================= THANK YOU ================= -->
+<div class="result hidden" id="thanks" tabindex="-1">
+  <div class="check" aria-hidden="true">&#10003;</div>
+  <h2>ส่งใบสมัครเรียบร้อยแล้ว</h2>
+  <p class="lead">ขอบคุณที่ไว้ใจแคทนะคะ ข้อมูลของคุณถึงแคทแล้ว ถ้ามีอัปเดตเรื่องใบสมัคร แคทจะรีบติดต่อไปแจ้งข้อมูลให้ทราบโดยเร็วที่สุด</p>
+  <p class="note">ถ้ามีเรื่องด่วนหรืออยากแก้ไขข้อมูล โทรหาแคทได้ที่เบอร์ด้านล่างเลยค่ะ</p>
+</div>
+
+<footer>
+  <div class="who">ติดต่อตัวแทน แคท AIA</div>
+  <a href="tel:0803564247" target="_top">080-356-4247</a>
+  <small>มีข้อสงสัยระหว่างกรอก โทรหาแคทได้ทุกเมื่อ</small>
+  <small>หน้านี้จัดทำโดยตัวแทน ไม่ใช่เว็บไซต์ทางการของบริษัทประกัน</small>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  // เมื่อโฮสต์นอก Apps Script (เช่น GitHub Pages) ให้ใส่ลิงก์ Web app ที่ลงท้ายด้วย /exec ตรงนี้
+  var CONFIG={webhookUrl:"https://script.google.com/macros/s/AKfycbzZcIb8Mxbzx25eFivkndtRFvBDhLaBtdhHb4tAsLpC0VdQjYHCxCW_h8lPUm3sYc5fHA/exec"};
+  var form=$("form"),p1=$("page1"),p2=$("page2"),result=$("thanks");
+
+  // Beneficiaries x4
+  var bh="";
+  for(var i=1;i<=4;i++){
+    bh+='<div class="bene"><span class="n">คนที่ '+i+(i===1?' *':'')+'</span>'+
+      '<input id="bn'+i+'" aria-label="ชื่อผู้รับผลประโยชน์คนที่ '+i+'" placeholder="ชื่อ นามสกุล">'+
+      '<input id="ba'+i+'" aria-label="อายุผู้รับผลประโยชน์คนที่ '+i+'" inputmode="numeric" placeholder="อายุ (ปี)"></div>';
+  }
+  $("benes").innerHTML=bh;
+
+  // Helpers
+  function setBad(key,bad){
+    var el=form.querySelector('[data-f="'+key+'"]');
+    if(el) el.classList.toggle("bad",bad);
+    return bad;
+  }
+  function val(id){return $(id).value.trim()}
+  function radio(name){var r=form.querySelector('input[name="'+name+'"]:checked');return r?r.value:""}
+  function digits(s){return s.replace(/\D/g,"")}
+
+  // Dates typed as DD-MM-YYYY (พ.ศ.)
+  function dateMask(el){
+    el.addEventListener("input",function(){
+      var d=digits(el.value).slice(0,8),o="";
+      for(var i=0;i<d.length;i++){ if(i===2||i===4) o+="-"; o+=d[i]; }
+      el.value=o;
+    });
+  }
+  dateMask($("dob"));dateMask($("sp_dob"));
+  function dateOk(s){
+    var m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(s); if(!m) return false;
+    var dd=+m[1],mm=+m[2],y=+m[3]-543,t=new Date(y,mm-1,dd);
+    if(y<1900||t.getFullYear()!==y||t.getMonth()!==mm-1||t.getDate()!==dd) return false;
+    return t<=new Date();
+  }
+
+  // ID card formatting + checksum
+  $("cid").addEventListener("input",function(){
+    var d=digits($("cid").value).slice(0,13),o="";
+    var cuts=[1,5,10,12];
+    for(var i=0;i<d.length;i++){ if(cuts.indexOf(i)>-1) o+="-"; o+=d[i]; }
+    $("cid").value=o;
+  });
+  function cidOk(s){
+    var d=digits(s); if(d.length!==13) return false;
+    var sum=0; for(var i=0;i<12;i++) sum+=parseInt(d[i],10)*(13-i);
+    return (11-sum%11)%10===parseInt(d[12],10);
+  }
+
+  // Income thousands separator
+  $("income").addEventListener("input",function(){
+    var d=digits($("income").value); $("income").value=d?Number(d).toLocaleString("en-US"):"";
+  });
+
+  // Same address
+  function syncAddr(){
+    var on=$("same").checked;
+    $("addr_now").readOnly=on;
+    if(on) $("addr_now").value=$("addr_id").value;
+  }
+  $("same").addEventListener("change",syncAddr);
+  $("addr_id").addEventListener("input",syncAddr);
+
+  // Conditional boxes
+  form.addEventListener("change",function(e){
+    if(e.target.name==="ins") $("ins_box").classList.toggle("hidden",radio("ins")!=="เคย");
+    if(e.target.name==="health") $("health_box").classList.toggle("hidden",radio("health")!=="เคย");
+  });
+
+  // Steps
+  function show(step){
+    p1.classList.toggle("hidden",step!==1);
+    p2.classList.toggle("hidden",step!==2);
+    result.classList.toggle("hidden",step!==3);
+    form.classList.toggle("hidden",step===3);
+    $("p2").classList.toggle("on",step>=2);$("bar").classList.toggle("on",step>=2);
+    $("stepname").classList.toggle("hidden",step===3);$("steps").classList.toggle("hidden",step===3);
+    $("stepname").innerHTML=step===2?"<b>หน้า 2 จาก 2</b> · ประวัติและข้อมูลสำหรับพิจารณา":"<b>หน้า 1 จาก 2</b> · ข้อมูลส่วนตัวและการติดต่อ";
+    window.scrollTo(0,0);
+    if(step===3) result.focus();
+  }
+
+  function validate1(){
+    var bad=[];
+    bad.push(setBad("name",!val("name")));
+    bad.push(setBad("name_en",!/^[A-Za-z][A-Za-z .'-]*[A-Za-z.]$/.test(val("name_en"))||val("name_en").indexOf(" ")<0));
+    bad.push(setBad("dob",!dateOk(val("dob"))));
+    bad.push(setBad("sp_dob",!!val("sp_dob")&&!dateOk(val("sp_dob"))));
+    bad.push(setBad("cid",!cidOk(val("cid"))));
+    bad.push(setBad("occupation",!val("occupation")));
+    bad.push(setBad("income",!digits(val("income"))));
+    bad.push(setBad("phone",digits(val("phone")).length<9));
+    bad.push(setBad("email",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))));
+    bad.push(setBad("addr_id",!val("addr_id")));
+    bad.push(setBad("addr_now",!val("addr_now")));
+    bad.push(setBad("addr_work",!val("addr_work")));
+    return bad.indexOf(true)===-1;
+  }
+  function validate2(){
+    var bad=[];
+    bad.push(setBad("bank",!val("bank")));
+    bad.push(setBad("acct",digits(val("acct")).length<8));
+    var hasBene=!!(val("bn1")&&val("ba1"));
+    $("bene-err").style.display=hasBene?"none":"block";
+    bad.push(!hasBene);
+    bad.push(setBad("ins",!radio("ins")));
+    bad.push(setBad("health",!radio("health")));
+    bad.push(setBad("height",!val("height")));
+    bad.push(setBad("weight",!val("weight")));
+    var c=!$("consent").checked; $("consent-err").style.display=c?"block":"none"; bad.push(c);
+    return bad.indexOf(true)===-1;
+  }
+  function firstBad(){
+    var el=form.querySelector(".bad,[style*='display: block']");
+    if(el&&el.scrollIntoView) el.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+
+  $("next").addEventListener("click",function(){
+    if(validate1()) show(2); else firstBad();
+  });
+  $("back").addEventListener("click",function(){show(1)});
+
+  function fmtDate(v){return v||"-"}
+
+  var sending=false;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(sending) return;
+    if(!validate1()){show(1);firstBad();return}
+    if(!validate2()){firstBad();return}
+    var d={
+      name:val("name"),name_en:val("name_en"),dob:fmtDate(val("dob")),cid:val("cid"),occupation:val("occupation"),income:digits(val("income")),
+      phone:val("phone"),email:val("email"),addr_id:val("addr_id"),addr_now:val("addr_now"),addr_work:val("addr_work"),
+      sp_name:val("sp_name"),sp_dob:val("sp_dob")?fmtDate(val("sp_dob")):"",
+      bank:val("bank"),acct:digits(val("acct")),
+      bn:[1,2,3,4].map(function(i){return val("bn"+i)}),ba:[1,2,3,4].map(function(i){return val("ba"+i)}),
+      ins:radio("ins"),ins_where:radio("ins")==="เคย"?val("ins_where"):"",
+      height:val("height"),weight:val("weight"),
+      health:radio("health"),health_what:radio("health")==="เคย"?val("health_what"):"",health_hosp:radio("health")==="เคย"?val("health_hosp"):"",
+      smoke:$("smoke").value,alc:$("alc").value,drug:$("drug").value,life_note:val("life_note"),
+      consent:"ยืนยัน",website:val("website")
+    };
+    var btn=$("submit"),msg=$("send-err");
+    sending=true;btn.disabled=true;btn.textContent="กำลังส่ง...";msg.style.display="none";
+    function fail(t){sending=false;btn.disabled=false;btn.textContent="ส่งใบสมัคร";msg.textContent=t;msg.style.display="block"}
+    if(!(window.google&&google.script&&google.script.run)){
+      if(!CONFIG.webhookUrl){
+        fail("หน้านี้เป็นหน้าตัวอย่าง ส่งข้อมูลลงชีตไม่ได้ กรุณาเปิดจากลิงก์ที่ลงท้ายด้วย /exec");
+        return;
+      }
+      fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
+        .then(function(r){return r.json()})
+        .then(function(r){
+          sending=false;
+          if(r&&r.ok){show(3)}else{fail((r&&r.error)||"ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง")}
+        })
+        .catch(function(){fail("ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง หรือโทรหาแคทตามเบอร์ด้านล่าง")});
+      return;
+    }
+    try{
+      google.script.run
+      .withSuccessHandler(function(r){
+        sending=false;
+        if(r&&r.ok){show(3)}
+        else{btn.disabled=false;btn.textContent="ส่งใบสมัคร";msg.textContent=(r&&r.error)||"ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";msg.style.display="block"}
+      })
+      .withFailureHandler(function(){
+        sending=false;btn.disabled=false;btn.textContent="ส่งใบสมัคร";
+        msg.textContent="ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง หรือโทรหาแคทตามเบอร์ด้านล่าง";msg.style.display="block";
+      })
+      .submitForm(d);
+    }catch(err){
+      fail("ส่งไม่สำเร็จ โค้ดฝั่งชีตยังไม่เป็นเวอร์ชันล่าสุด กรุณาวาง Code.gs ใหม่แล้ว Deploy เป็น New version");
+    }
+  });
+})();
+</script>
+</body>
+</html>
