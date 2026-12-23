@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทีมกองทุน AIA 22 กอง | T-WEALTH</title>
+<meta name="claude:search" content="เว็บแอปภาษาไทยสรุปกองทุน บลจ.เอไอเอ 22 กองสำหรับยูนิตลิงค์ จัดวางแบบตำแหน่งนักฟุตบอล เทียบได้ครั้งละ 3 กอง พร้อมลิงก์กราฟบน Finnomena พอร์ตตามคะแนนความเสี่ยง และอินโฟกราฟิกหลักการลงทุน">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Kanit:wght@500;700&display=swap">
+<style>
+:root{--ink:#14213d;--paper:#fff;--mist:#eef2ef;--pitch:#0f5c3f;--pitch2:#12694a;--red:#c4123b;--gold:#ffc53d;--line:#d5ddd8;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 16px/1.65 Anuphan,system-ui,sans-serif}
+h1,h2,h3{font-family:Kanit,Anuphan,sans-serif;line-height:1.3;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,50px)}h2{font-size:clamp(23px,4vw,31px)}h3{font-size:18px}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:var(--red)}
+.sub{margin:0 0 18px;max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:6px 12px;border-radius:6px;font-weight:500}
+nav a:hover{background:#ffffff22}
+header{padding:28px 0 8px}
+</style>
+<nav><div class="wrap"><a href="#compare">เทียบกอง</a><a href="#inside">ไส้ในรายกอง</a><a href="#all">รู้จักกอง</a><a href="#habits">3 หลักลงทุน</a></div></nav>
+<header class="wrap">
+<h1>กองทุน AIA 22 กอง<br>จัดทีมให้เงินของคุณ</h1>
+<p class="sub">แตะชื่อกองในสนามเพื่อเลือกมาเทียบกัน ได้ครั้งละ 3 กอง ซ้ายคือเกมรับ ขวาคือเกมรุก ยิ่งไปทางขวา โอกาสขึ้นและลงยิ่งแรง และแบ่งแถวตามที่ลงทุน ไทย เทศ ผสม</p>
+</header>
+
+<style>
+.pitch{background:repeating-linear-gradient(90deg,var(--pitch) 0 12.5%,var(--pitch2) 12.5% 25%);border-radius:14px;padding:14px;color:#fff;display:grid;grid-template-columns:auto 1fr 1.4fr 1.6fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:12px;border:3px solid #fff;outline:1px solid var(--line)}
+.zone,.rlab{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+.zone{border-left:2px solid #ffffff66;padding-left:12px}
+.zone h3{margin:0;font-size:20px}.zone h3 small{display:block;font:400 14px Anuphan,sans-serif;opacity:.9;margin-bottom:10px}
+.band{border-top:2px solid #ffffff66;padding:12px 0}
+.rlab .band{font:700 17px Kanit,sans-serif;padding-right:4px}
+.players{display:flex;flex-wrap:wrap;gap:8px}
+.pl{border:0;border-radius:999px;background:#fff;color:var(--ink);padding:5px 12px;font:500 15px Kanit,sans-serif}
+.pl[aria-pressed=true]{background:var(--gold)}
+.pl i{font-style:normal;color:var(--red)}
+.legend{font-size:14px;margin:10px 0 0}
+@media(max-width:720px){.pitch{display:block}.rlab{display:none}.zone{display:block;border:0;padding:0}.zone+.zone{border-top:4px solid #fff;margin-top:6px;padding-top:12px}.band{display:flex;gap:10px;padding:10px 0}.band::before{content:attr(data-r);font:700 15px Kanit,sans-serif;flex:0 0 36px}}
+</style>
+<section class="wrap" id="team">
+<div class="pitch" id="pitch"></div>
+<p class="legend">★ กองในบริการพอร์ตแนะนำ AIA InvestPro &nbsp; $ ไม่ป้องกันความเสี่ยงค่าเงิน &nbsp; 🔒 เลือกได้เฉพาะบางแบบประกัน</p>
+</section>
+
+<style>
+section{scroll-margin-top:60px;margin-bottom:48px}
+#compare{margin-top:36px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--paper);border-radius:12px;padding:16px;border:1px solid var(--line);min-width:0}
+.card.empty{border-style:dashed;background:transparent}
+.card select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:600}
+.meter{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:4px 0}
+.meter b{height:10px;background:var(--line);border-radius:2px}.meter b.on{background:var(--red)}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0;background:var(--line)}
+.key{font-size:13px;margin:0;padding:0;list-style:none}.key span{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+.row{margin:12px 0 0;font-size:14px}.row strong{display:block;font-size:13px;color:#5a6478}
+.btn{display:inline-block;border:0;border-radius:8px;background:var(--red);color:#fff;padding:9px 14px;text-decoration:none;font-weight:600}
+.btn.alt{background:var(--ink)}
+.warn{background:#fff4d6;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+@media(max-width:780px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="compare">
+<h2>เทียบกันชัด ๆ</h2>
+<p class="sub">เปลี่ยนกองได้จากช่องเลือกด้านบนของแต่ละคอลัมน์ กราฟผลตอบแทนย้อนหลังเปิดดูได้ที่ Finnomena</p>
+<div class="cols" id="cmp"></div>
+<div class="acts">
+<a class="btn alt" href="https://www.finnomena.com/fund/compare" target="_blank" rel="noopener">เปิดหน้าเปรียบเทียบกราฟของ Finnomena</a>
+<button class="btn" id="copy">คัดลอกรหัสกองที่เลือก</button><span id="copied" role="status"></span>
+</div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.big2{font:700 22px Kanit,sans-serif;color:var(--ink)}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+.tbl th,.tbl td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--ink);color:#fff;font:700 15px Kanit,sans-serif}
+.tbl tbody tr:last-child>*{border-bottom:0}
+.tbl tbody th{width:200px;font:700 17px Kanit,sans-serif;position:sticky;left:0;background:var(--paper);border-right:1px solid var(--line)}
+.tbl small{display:block;font:400 12.5px/1.5 Anuphan,sans-serif;color:#5a6478}
+.tbl .num b{display:block;font:700 17px Kanit,sans-serif}
+@media(max-width:600px){.tbl tbody th{width:130px;min-width:130px;font-size:15px}.tbl tbody th small{display:none}}
+.hold{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.hold li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.hold b{white-space:nowrap}
+</style>
+<style>
+section[hidden],header[hidden]{display:none}
+section{padding-top:20px}
+nav a[aria-current=page]{background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:500 14px Kanit,sans-serif;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mcard h3{margin:0;font-size:17px}.mcard .big{margin:8px 0 0;font-size:15px}
+.mcard .used{font-size:13px;color:#5a6478;margin:10px 0 0}
+.lead{font-size:18px;font-weight:600;margin:0 0 8px}
+</style>
+<section class="wrap" id="inside">
+<h2>ไส้ในรายกอง: เงินไปลงที่ไหน</h2>
+<p class="sub">เลือกเทียบได้ครั้งละ 3 กอง ข้อมูล ณ 30 พ.ย. 2026 จากรายงานหลักทรัพย์ 5 อันดับแรกของ บลจ. เอไอเอ (แสดงเฉพาะ 5 อันดับ ที่เหลือไม่อยู่ในรายงาน)</p>
+<div class="filters" id="ifil">
+<select id="it" aria-label="ประเภท"><option value="">ทุกประเภท</option><option value="b">ตราสารหนี้</option><option value="m">กองผสม</option><option value="e">หุ้น</option></select>
+<select id="ir" aria-label="ไทย เทศ ผสม"><option value="">ไทย เทศ ผสม</option><option value="th">ไทย</option><option value="gl">เทศ</option><option value="mix">ผสม</option></select>
+<select id="ip" aria-label="Private fund"><option value="">Private fund: ทั้งหมด</option><option value="y">เฉพาะ Private fund 🔒</option><option value="n">ไม่รวม Private fund</option></select>
+<span id="icount" role="status"></span>
+</div>
+<div class="filters" id="ipick"></div>
+<p class="sub">Private fund ในหน้านี้หมายถึงกองที่เลือกได้เฉพาะบางแบบประกัน</p>
+<p id="dup" class="warn"></p>
+<div class="cols" id="three"></div>
+<h2 style="margin-top:36px">ใครคือผู้บริหารพอร์ต</h2>
+<p class="sub">มูลค่าเป็นของทั้งบริษัท ไม่ใช่ขนาดของกอง AIA แต่ละค่ายนับและรายงานไม่เหมือนกันและต่างวันกัน ใช้เทียบขนาดคร่าว ๆ เท่านั้น บริษัทใหญ่ไม่ได้รับประกันผลตอบแทน</p>
+<div class="tbl" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบผู้บริหารพอร์ต"><table>
+<thead><tr><th scope="col">ค่าย</th><th scope="col">มูลค่าที่ดูแล</th><th scope="col">โดดเด่นเรื่อง</th><th scope="col">ที่สุดในด้าน</th><th scope="col">กอง AIA ที่เกี่ยวข้อง</th></tr></thead>
+<tbody><tr><th scope="row">BlackRock<small>อเมริกัน จดทะเบียนในตลาดหุ้น เจ้าของ iShares</small></th><td class="num"><b>15.5 ล้านล้าน USD</b><small>30 ก.ย. 2026</small></td><td>ETF กองอิงดัชนี ระบบบริหารความเสี่ยง Aladdin</td><td>บริษัทจัดการสินทรัพย์และผู้ให้บริการ ETF ใหญ่ที่สุดในโลก</td><td>Global Systematic Equity, Diversified Fixed Income, ETF iShares</td></tr><tr><th scope="row">State Street<small>บอสตัน แบรนด์ ETF ชื่อ SPDR</small></th><td class="num"><b>6.31 ล้านล้าน USD</b><small>30 ก.ย. 2026</small></td><td>ETF และกองอิงดัชนี</td><td>ออก ETF ตัวแรกที่จดทะเบียนในสหรัฐฯ (SPY ปี 1993)</td><td>SPDR MSCI ACWI ETF (ใน GMSH, GEQ)</td></tr><tr><th scope="row">J.P. Morgan<small>Asset &amp; Wealth Management ของ JPMorgan Chase</small></th><td class="num"><b>5.2 ล้านล้าน USD</b><small>30 ก.ย. 2026</small></td><td>ETF เชิงรุก งานวิจัยหุ้น</td><td>ผู้ให้บริการ active ETF รายใหญ่ที่สุดในยุโรป (Morningstar ไตรมาส 3/2026)</td><td>JPM US Research Enhanced Index ETF (ใน US500)</td></tr><tr><th scope="row">Capital Group<small>อเมริกัน ก่อตั้ง 1931 พนักงานเป็นเจ้าของ (Capital International คือบริษัทในเครือ)</small></th><td class="num"><b>มากกว่า 3.6 ล้านล้าน USD</b><small>เว็บบริษัท กลางปี 2026</small></td><td>ลงทุนเชิงรุกระยะยาว ใช้ผู้จัดการหลายคนต่อพอร์ต</td><td>หนึ่งในผู้จัดการเชิงรุกรายใหญ่ที่สุดของโลก</td><td>Global Select Equity</td></tr><tr><th scope="row">Amundi<small>ฝรั่งเศส ผู้ถือหุ้นใหญ่คือ Crédit Agricole</small></th><td class="num"><b>2.58 ล้านล้าน EUR</b><small>30 ก.ย. 2026</small></td><td>ETF ยุโรป ตราสารหนี้ กองเชิงรุก</td><td>บริษัทจัดการสินทรัพย์ใหญ่ที่สุดในยุโรป</td><td>Amundi Funds Income Opportunities (ใน GAIF)</td></tr><tr><th scope="row">Franklin Templeton<small>อเมริกัน จดทะเบียนในตลาดหุ้น ดูแลลูกค้ากว่า 150 ประเทศ</small></th><td class="num"><b>1.78 ล้านล้าน USD</b><small>30 พ.ย. 2026 (ตัวเลขเบื้องต้น)</small></td><td>หลายแบรนด์ลงทุน ทั้งหุ้น ตราสารหนี้ และสินทรัพย์ทางเลือก</td><td>หนึ่งในผู้จัดการลงทุนอิสระรายใหญ่ที่สุดของโลก</td><td>Franklin Income Fund (ใน GAIF)</td></tr><tr><th scope="row">Wellington<small>บอสตัน ก่อตั้ง 1928 ห้างหุ้นส่วนเอกชน</small></th><td class="num"><b>ราว 1.3 ล้านล้าน USD</b><small>30 ก.ย. 2026</small></td><td>งานวิจัยเชิงลึก ดูแลเงินสถาบัน</td><td>หนึ่งในบริษัทจัดการลงทุนเอกชนอิสระรายใหญ่ของโลก</td><td>New Multinationals, Equity Income</td></tr><tr><th scope="row">M&amp;G<small>อังกฤษ จดทะเบียนในตลาดหุ้นลอนดอน</small></th><td class="num"><b>3.87 แสนล้าน GBP (รวมงานรับดูแลบริหาร)</b><small>30 มิ.ย. 2026</small></td><td>ตราสารหนี้ สินทรัพย์นอกตลาด</td><td>ออก unit trust กองแรกของอังกฤษ ปี 1931 (ที่แรกของประเทศ ไม่ใช่ของโลก)</td><td>Global Corporate Bond</td></tr><tr><th scope="row">Voya<small>อเมริกัน ในเครือ Voya Financial รับธุรกิจสหรัฐฯ ของ Allianz GI มาร่วม</small></th><td class="num"><b>3.63 แสนล้าน USD</b><small>30 ก.ย. 2026</small></td><td>กลยุทธ์สร้างรายได้ ตราสารหนี้นอกตลาด</td><td>อันดับ 1 private placement ตามเงินลูกค้าที่รับบริหาร (รายงานเงินประกันของ Clearwater 2023 ถึง 2026)</td><td>Allianz Income and Growth (ใน GAIF)</td></tr><tr><th scope="row">GMO<small>บอสตัน ก่อตั้ง 1977 ชื่อเต็ม Grantham, Mayo, Van Otterloo</small></th><td class="num"><b>ราว 7.7 หมื่นล้าน USD</b><small>31 ธ.ค. 2025</small></td><td>เน้นมูลค่าและคุณภาพ Jeremy Grantham เตือนฟองสบู่จนมีชื่อ</td><td>ไม่พบอันดับ 1 ที่ยืนยันได้</td><td>World Quality Equity</td></tr><tr><th scope="row">บลจ.เอไอเอ (ประเทศไทย)<small>บริษัทจัดการกองทุนในเครือ AIA</small></th><td class="num"><b>1.01 แสนล้านบาท</b><small>30 มิ.ย. 2026 (เฉพาะกองทุนรวม)</small></td><td>กองรองรับยูนิตลิงค์ของ AIA</td><td>ไม่ได้ตรวจอันดับโลก</td><td>ทั้ง 22 กอง และกองแม่ไทย</td></tr><tr><th scope="row">บลจ.กรุงไทย<small>บริษัทจัดการกองทุนไทย</small></th><td class="num"><b>8.6 แสนล้านบาท</b><small>30 มิ.ย. 2026</small></td><td>ดูแลกองวายุภักษ์ร่วมกับ MFC</td><td>อันดับ 3 ของไทยตามส่วนแบ่งตลาดกองทุนรวม</td><td>กองวายุภักษ์ หนึ่ง (ใน TCA, ICA, TMA)</td></tr><tr><th scope="row">บลจ.เอ็มเอฟซี (MFC)<small>บริษัทจัดการกองทุนไทย</small></th><td class="num"><b>ไม่ได้หาตัวเลข</b><small></small></td><td>ดูแลกองวายุภักษ์ร่วมกับ บลจ.กรุงไทย</td><td>ไม่ได้ตรวจ</td><td>กองวายุภักษ์ หนึ่ง (ใน TCA, ICA, TMA)</td></tr><tr><th scope="row">ยังไม่ยืนยันชื่อ<small>กอง AIA Global Fixed Income Opportunities</small></th><td class="num"><b>ไม่มีข้อมูล</b><small></small></td><td></td><td></td><td>AIA Global Fixed Income Opportunities (ใน DFI)</td></tr></tbody></table></div>
+<p class="sub" style="font-size:14px;margin-top:8px">ต่างประเทศเรียงจากใหญ่ไปเล็กโดยประมาณ ต่อด้วยผู้จัดการไทย กดที่แถวเพื่อไฮไลต์สีเหลือง เลือกได้หลายแถว กดซ้ำเพื่อเอาออก บนมือถือเลื่อนตารางไปทางซ้ายเพื่อดูคอลัมน์ที่เหลือ</p>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters input,.filters select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.list{background:#fff;border-radius:12px;border:1px solid var(--line)}
+#portbox{margin:4px 0 20px}
+.f details{grid-column:1/-1;font-size:14px}.f summary{cursor:pointer;font-weight:600;color:var(--red)}
+.f details .card{margin-top:8px;border:0;background:var(--mist)}
+.f .acts2{white-space:nowrap}
+#icount{align-self:center;font-size:14px}
+#ipick label{display:flex;gap:6px;align-items:center;font-weight:600}
+.f{display:grid;grid-template-columns:150px 60px 1fr auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.f:last-child{border:0}
+.f h3{margin:0}.f p{margin:0;font-size:14px}
+.risk{font:700 15px Kanit;color:var(--red)}
+.mini{border:1px solid var(--ink);background:#fff;border-radius:8px;padding:5px 10px;font-size:14px;margin-right:6px}
+@media(max-width:720px){.f{grid-template-columns:1fr auto}.f p,.f .acts2{grid-column:1/-1}}
+</style>
+<section class="wrap" id="all">
+<h2>รู้จักกองทั้ง 22 กอง</h2>
+<p class="sub">ชื่อผู้บริหารพอร์ตของกองแม่อ้างอิงเอกสาร AIA Investment Funds และข้อมูลผู้จัดการกองแต่ละค่าย อาจเปลี่ยนได้</p>
+<p class="sub">กรองกองที่สนใจ แล้วกด "ดูกองแม่" เพื่ออ่านว่าเงินไปลงอะไร ข้อมูลค่าเงินอ้างอิง factsheet ของ บลจ. เอไอเอ</p>
+<div class="filters" id="afil">
+<input id="q" type="search" placeholder="ค้นหา เช่น US500, หุ้นไทย" aria-label="ค้นหากองทุน">
+<select id="ft" aria-label="ประเภท"><option value="">ทุกประเภท</option><option value="b">ตราสารหนี้</option><option value="m">กองผสม</option><option value="e">หุ้น</option></select>
+<select id="fr" aria-label="ไทย เทศ ผสม"><option value="">ไทย เทศ ผสม</option><option value="th">ไทย</option><option value="gl">เทศ</option><option value="mix">ผสม</option></select>
+<select id="fh" aria-label="ป้องกันความเสี่ยงค่าเงิน"><option value="">ค่าเงิน: ทั้งหมด</option><option value="f">ป้องกันทั้งหมด</option><option value="d">ป้องกันตามดุลยพินิจ</option><option value="u">ไม่ป้องกัน</option><option value="n">สินทรัพย์ไทย</option></select>
+<select id="fs" aria-label="คะแนนแบบประเมินความเสี่ยง"><option value="">คะแนน: ทั้งหมด</option></select>
+</div>
+<div id="portbox" hidden>
+<h3 id="porth"></h3>
+<div class="cols" id="ports"></div>
+<p class="warn">เป็นตัวอย่างพอร์ตในคู่มือ ไม่ใช่คำแนะนำเฉพาะบุคคล คู่มือระบุว่าไม่รวม AIA Infinite Wealth Prestige, AIA Infinite Gift Prestige และ AIA Elite Income Prestige</p>
+</div>
+<div class="list" id="list"></div>
+</section>
+
+<style>
+.scores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.scores button{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px}
+.scores button[aria-pressed=true]{background:var(--ink);color:#fff}
+.donut{width:130px;height:130px;border-radius:50%;margin:6px auto 10px;-webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%)}
+</style>
+
+
+<style>
+.habit{background:#fff;border-radius:12px;border:1px solid var(--line);padding:20px;margin-bottom:14px}
+.habit h3{font-size:26px;color:var(--red)}
+.tog button{border:1px solid var(--ink);background:#fff;padding:6px 14px;border-radius:8px}
+.tog button[aria-pressed=true]{background:var(--ink);color:#fff}
+.loss{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:190px;margin-top:12px;text-align:center}
+.loss div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.loss i{display:block;background:var(--red);border-radius:6px 6px 0 0;min-height:3px}
+.loss b{font:700 17px Kanit}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs>div{background:var(--mist);border-radius:10px;padding:14px}
+.big{font:700 34px Kanit;margin:0}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.dots span{width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:600}
+@media(max-width:600px){.vs{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="habits">
+<h2>ลงทุนยังไงให้เสี่ยงน้อยลง</h2>
+<p class="lead">จำ 3 ข้อ: <b>ถือให้นาน</b> <b>อย่าใส่ที่เดียว</b> และ <b>ลงทุนสม่ำเสมอ</b></p>
+<div class="habit">
+<h3>1. ถือให้นาน โอกาสขาดทุนยิ่งน้อย</h3>
+<div class="tog"><button data-m="0" aria-pressed="true">หุ้นไทย (SET TRI)</button> <button data-m="1" aria-pressed="false">หุ้นโลก (MSCI World TRI)</button></div>
+<p class="say" id="losssay" aria-live="polite"></p>
+<p class="row">กราฟแสดง "โอกาสขาดทุน" แท่งยิ่งเตี้ยยิ่งดี</p>
+<div class="loss" id="loss"></div>
+<p class="row">ข้อมูลหุ้นไทย เม.ย. 1975 ถึง ธ.ค. 2025 และหุ้นโลก 1970 ถึง 2025 ที่มา: SET, AIAIMT ตาม Fund Guide เป็นสถิติในอดีต ไม่รับประกันอนาคต</p>
+</div>
+<div class="habit">
+<h3>2. อย่าใส่ที่เดียว ปีแย่จะเจ็บน้อยกว่า</h3>
+<p>สองแบบนี้ได้ผลตอบแทนเฉลี่ยเท่ากัน 6.69% ต่อปี (2005 ถึง 2025) แต่ถ้ามีเงิน <b>1,000,000 บาท</b> แล้วเจอปีที่แย่ที่สุดของแต่ละแบบ</p>
+<div class="vs">
+<div><strong>หุ้นไทยอย่างเดียว</strong><p class="big">เหลือ 549,000</p>ลง 45.1% ต้องได้กำไรราว 82% ถึงกลับมาเท่าเดิม<p class="row">ความผันผวน (SD) 25.38%</p></div>
+<div><strong>กระจาย: พันธบัตรสหรัฐ 60 / S&amp;P500 30 / หุ้นไทย 10</strong><p class="big">เหลือ 860,000</p>ลง 14.0% ต้องได้กำไรราว 16% ถึงกลับมาเท่าเดิม<p class="row">ความผันผวน (SD) 6.97%</p></div>
+</div>
+<p class="row">ที่มา: Bloomberg, AIAIMT (ดัชนีรายปี) ตาม Fund Guide</p>
+</div>
+<div class="habit">
+<h3>3. ลงทุนสม่ำเสมอ ไม่ต้องเดาจังหวะ</h3>
+<p>ตัวอย่างสมมติ: ลงเดือนละ 1,000 บาท เท่ากันทุกเดือน ราคาถูกก็ได้หลายหน่วย ราคาแพงก็ได้น้อยหน่วย</p>
+<div class="dca">
+<div><span>เดือน 1</span>ราคา 10 บาท<b>100 หน่วย</b></div>
+<div class="low"><span>เดือน 2</span>ราคา 5 บาท<b>200 หน่วย</b></div>
+<div><span>เดือน 3</span>ราคา 8 บาท<b>125 หน่วย</b></div>
+<div><span>เดือน 4</span>ราคา 10 บาท<b>100 หน่วย</b></div>
+</div>
+<p class="say">ใส่ 4,000 บาท ได้ 525 หน่วย ต้นทุนเฉลี่ย 7.62 บาท ที่ราคา 10 บาท มีมูลค่า 5,250 บาท</p>
+<p class="row">ถ้าใส่ 4,000 บาททีเดียวตั้งแต่เดือน 1 จะได้ 400 หน่วย มูลค่า 4,000 บาท แต่ถ้าราคาขึ้นอย่างเดียว การใส่ทีเดียวจะได้มากกว่า และ DCA ไม่ได้รับประกันว่าจะไม่ขาดทุน ตัวเลขนี้ไม่ใช่ผลของกองทุนจริง</p>
+</div>
+</section>
+
+<style>
+footer{background:var(--ink);color:#fff;padding:12px 0;font-size:14px}
+footer h2{font-size:22px}footer p{max-width:75ch}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr.hl>th,.tbl tbody tr.hl>td{background:#ffe866;color:#111}
+.tbl tbody tr.hl small{color:#333}
+.tbl tbody tr:focus-visible{outline:3px solid #b8860b;outline-offset:-3px}
+.lead{font-size:18px;margin:0 0 16px}
+#habits .habit h3{font-size:22px;line-height:1.4}
+.say{font:600 18px/1.6 Kanit,sans-serif;background:#fff3b0;color:#111;border-radius:8px;padding:10px 14px;margin:12px 0 0}
+.dca{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.dca>div{background:var(--mist);border-radius:10px;padding:12px 6px;font-size:14px}
+.dca>div.low{background:#ffe08a}
+.dca span{display:block;font-size:13px;color:#5a6478}
+.dca b{display:block;font:700 20px Kanit,sans-serif}
+@media(max-width:600px){.dca{grid-template-columns:1fr 1fr}}
+.foot summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary b{display:block;font:700 18px Kanit,sans-serif}
+.foot summary small{display:block;font-size:12.5px;color:#c9d1e0}
+.foot summary::after{content:"▲";color:var(--gold)}
+.foot[open] summary::after{content:"▼"}
+.foot summary:focus-visible{outline:2px solid var(--gold)}
+</style>
+<footer><div class="wrap">
+<details class="foot">
+<summary><span><b>T-WEALTH ให้เงินทำงาน เราไปใช้ชีวิต</b><small>การลงทุนมีความเสี่ยง กดเพื่อดูช่องทางติดต่อและคำเตือน</small></span></summary>
+<p>ไม่แน่ใจว่ากองไหนเข้ากับเป้าหมายของคุณ ปรึกษาแคทได้<br><strong>แคท AIA : 080-356-4247</strong> &nbsp; LINE ID: @840caeer</p>
+<p>การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน ผลการดำเนินงานในอดีตไม่ได้ยืนยันผลในอนาคต กองทุนรวมไม่ใช่เงินฝากและไม่รับประกันเงินต้น ยูนิตลิงค์เป็นประกันชีวิตควบการลงทุน มีค่าธรรมเนียมและเงื่อนไขกรมธรรม์ที่ต้องอ่านก่อน</p>
+<p>ข้อมูลกองทุนอ้างอิง Fund Guide 22 กองทุน ปี 2026 ควรตรวจสอบหนังสือชี้ชวนและ factsheet ล่าสุดที่ <a style="color:var(--gold)" href="https://www.aiaim.co.th" target="_blank" rel="noopener">aiaim.co.th</a></p>
+</details>
+</div></footer>
+
+<script>
+const F=[];
+// code, type b/m/e, region, risk, label, allocation, description, fit, flags
+function add(c,t,r,k,l,al,d,w,fl){F.push({c:'AIA-'+c,t,r,k,l,al,d,w,fl:fl||''})}
+const BT='ตราสารหนี้ไทย',BG='ตราสารหนี้/ตราสารต่างประเทศ',ET='หุ้นไทย',EG='หุ้นต่างประเทศ';
+const lowMid='รับความเสี่ยงได้ปานกลางค่อนข้างต่ำ',midHi='รับความเสี่ยงได้ปานกลางค่อนข้างสูง',hi='รับความเสี่ยงได้สูง มองการเติบโตระยะยาว';
+add('ST','b','th',4,'ตราสารหนี้ระยะสั้น',[[BT,100]],'ตราสารหนี้ระยะสั้นในประเทศ อายุเฉลี่ยพอร์ตไม่เกิน 1 ปี',lowMid);
+add('IC','b','mix',4,'ตราสารหนี้ระยะกลาง',[['ตราสารหนี้ เน้นในประเทศ',100]],'ตราสารหนี้ระยะกลางคุณภาพดี ทั้งในและต่างประเทศ เน้นในประเทศ',lowMid);
+add('DFI','b','gl',4,'ตราสารหนี้ทั่วโลก',[[BG,100]],'Feeder Fund ลงทุนตราสารหนี้ทั่วโลกผ่าน AIA Diversified Fixed Income Fund Class Z',lowMid);
+add('TCA','m','th',5,'ผสมในประเทศ เสี่ยงต่ำ',[[BT,70],[ET,30]],'กองผสมในประเทศ Fund of Funds',midHi,'s');
+add('ICA','m','mix',5,'ผสมไทยและต่างประเทศ เสี่ยงต่ำ',[[BT,70],[ET,10],[EG,20]],'กองผสมไทยและทั่วโลก Fund of Funds',midHi,'s');
+add('TMA','m','th',5,'ผสมในประเทศ เสี่ยงกลาง',[[BT,40],[ET,60]],'กองผสมในประเทศ Fund of Funds',midHi,'s');
+add('IMA','m','mix',5,'ผสมไทยและต่างประเทศ เสี่ยงกลาง',[[BT,40],[ET,20],[EG,40]],'กองผสมไทยและทั่วโลก Fund of Funds',midHi,'s');
+add('GMSH','m','gl',5,'ผสมทั่วโลก เสี่ยงกลาง',[[BG,40],[EG,60]],'กองผสมทั่วโลก Fund of Funds',midHi,'sx');
+add('GCA','m','gl',5,'ผสมทั่วโลก เสี่ยงต่ำ',[[BG,70],[EG,30]],'กองผสมทั่วโลก Fund of Funds',midHi,'l');
+add('GMA','m','gl',5,'ผสมทั่วโลก เสี่ยงกลาง',[[BG,40],[EG,60]],'กองผสมทั่วโลก Fund of Funds',midHi,'l');
+add('GMA-UH','m','gl',5,'ผสมทั่วโลก ไม่ป้องกันค่าเงิน',[[BG,40],[EG,60]],'กองผสมทั่วโลก Fund of Funds ไม่ป้องกันความเสี่ยงค่าเงิน',midHi,'ul');
+add('GAIF','m','gl',5,'สร้างกระแสเงินสด',null,'ลงทุนในสินทรัพย์ที่สร้างกระแสเงินสด มี Auto Redemption (โอกาสรับเป็นรายไตรมาส) ไม่ป้องกันความเสี่ยงค่าเงิน','ต้องการสินทรัพย์ที่เน้นกระแสเงินสด และรับความเสี่ยงได้ปานกลางค่อนข้างสูง','ug');
+add('TAA','m','th',6,'ผสมในประเทศ เสี่ยงสูง',[[BT,10],[ET,90]],'กองผสมในประเทศ หุ้นเป็นหลัก',hi,'s');
+add('IAA','m','mix',6,'ผสมไทยและต่างประเทศ เสี่ยงสูง',[[BT,10],[ET,30],[EG,60]],'กองผสมไทยและทั่วโลก หุ้นเป็นหลัก',hi,'s');
+add('GAA','m','gl',6,'ผสมทั่วโลก เสี่ยงสูง',[[BG,10],[EG,90]],'กองผสมทั่วโลก หุ้นเป็นหลัก',hi,'l');
+add('GAA-UH','m','gl',6,'ผสมทั่วโลก ไม่ป้องกันค่าเงิน',[[BG,10],[EG,90]],'กองผสมทั่วโลก หุ้นเป็นหลัก ไม่ป้องกันความเสี่ยงค่าเงิน',hi,'ul');
+add('GEQ','e','gl',6,'หุ้นทั่วโลก',[[BG,10],[EG,90]],'หุ้นทั่วโลกบริหารเชิงรุก Fund of Funds (สัดส่วนตามหน้าพอร์ตแนะนำ)',hi,'s');
+add('ES50','e','th',6,'หุ้นไทย SET50',[[ET,100]],'หุ้นใน SET50 บริหารเชิงรุก มุ่งให้ดีกว่า SET50 TRI',hi);
+add('TEQ','e','th',6,'หุ้นไทย SET100',[[ET,100]],'หุ้นใน SET100 บริหารเชิงรุก มุ่งให้ดีกว่า SET100 TRI',hi);
+add('THDIS','e','th',6,'หุ้นไทยทุกขนาด',[[ET,100]],'หุ้นพื้นฐานดี ทั้งขนาดใหญ่ กลาง และเล็ก',hi);
+add('US500','e','gl',6,'หุ้นอเมริกา',[[EG,100]],'มุ่งให้ผลตอบแทนใกล้ดัชนี S&P 500 กองแม่ iShares Core S&P 500',hi);
+add('SEL','e','gl',6,'หุ้นโลกเชิงรุก',[[EG,100]],'หุ้นทั่วโลกบริหารเชิงรุก กองแม่ AIA Global Select Equity Fund',hi);
+
+const $=i=>document.getElementById(i);
+// Holdings: AIA IM top-5 report as of 30 Nov 2026
+const CAT={eg:['หุ้นต่างประเทศ','#c8102e'],et:['หุ้นไทย','#e8a33d'],bg:['ตราสารหนี้ต่างประเทศ','#14213d'],bt:['ตราสารหนี้ไทย','#4a78a8'],mx:['ผสมเน้นรายได้','#7a5195']};
+const GRP={eg:'หุ้นโลก',bg:'ตราสารหนี้โลก',mx:'ผสมเน้นรายได้',ix:'ETF อิงดัชนี',th:'กองไทยของ AIA'};
+// id: [name, category, ISIN, is ETF, group, mostly invests in, what matters]
+const U={
+wq:['AIA World Quality Equity Z','eg','LU3101503129',0,'eg','หุ้นทั่วโลกที่ผู้จัดการกองมองว่าคุณภาพสูง','เน้นคุณภาพของบริษัท'],
+nm:['AIA New Multinationals Z','eg','LU1982193804',0,'eg','หุ้นทั่วโลกแบบคัดเข้มจำนวนไม่มาก','เลือกบริษัทที่มีส่วนลดผลกระทบโลกร้อนและบริหารอย่างรับผิดชอบ พอร์ตกระจุกตัวกว่ากองหุ้นทั่วไป'],
+sy:['AIA Global Systematic Equity Z','eg','LU1982192822',0,'eg','หุ้นทั่วโลกกระจายหลายตัว','คัดหุ้นตามกฎเกณฑ์ (rules-based) กระจายวงกว้าง'],
+se:['AIA Global Select Equity Z','eg','LU2374720634',0,'eg','หุ้นทั่วโลกเชิงรุก','หวังการเติบโตระยะยาว เทียบกับดัชนี MSCI หุ้นใหญ่ ณ มิ.ย. 2026 คือ TSMC, Meta, Alphabet, NVIDIA, Broadcom'],
+df:['AIA Diversified Fixed Income Z','bg','LU1982194794',0,'bg','ตราสารหนี้สกุลดอลลาร์ ส่วนใหญ่ระดับลงทุนได้','กระจายได้หลายแบบ มีตลาดเกิดใหม่ CLO และตราสารหนุนด้วยสินทรัพย์ได้ด้วย'],
+cb:['AIA Global Corporate Bond Z','bg','LU2991890158',0,'bg','หุ้นกู้บริษัททั่วโลก','ตั้งเป้าผลตอบแทนรวมเหนือดัชนีหุ้นกู้โลกในรอบ 5 ปี'],
+fo:['AIA Global Fixed Income Opportunities Z','bg','',0,'bg','ตราสารหนี้ต่างประเทศ (ตามชื่อกอง)','ยังไม่ได้ตรวจรายละเอียดนโยบาย ให้อ่าน factsheet'],
+ei:['AIA Equity Income ZDQ','mx','LU2182890702',0,'mx','หุ้นทั่วโลก บวกการขาย covered call','เน้นกระแสเงินสด แลกกับโอกาสได้กำไรช่วงหุ้นขึ้นแรงที่น้อยลง'],
+an:['Allianz Income and Growth AM USD','mx','LU0820561818',0,'mx','3 อย่างในอเมริกา: หุ้น หุ้นกู้แปลงสภาพ หุ้นกู้ผลตอบแทนสูง','เน้นรายได้สม่ำเสมอ หุ้นกู้ผลตอบแทนสูงมีความเสี่ยงผิดนัดชำระมากกว่าหุ้นกู้ทั่วไป'],
+am:['Amundi Funds Income Opportunities I28','mx','LU3519764461',0,'mx','หลักทรัพย์ที่สร้างรายได้จากทั่วโลก ปรับสัดส่วนได้ยืดหยุ่น','รายได้มาก่อน กำไรส่วนต่างราคาเป็นรอง รวมตลาดเกิดใหม่'],
+fr:['Franklin Income Fund A (Mdis) USD','mx','LU0098860793',0,'mx','หุ้นและตราสารหนี้ของอเมริกาเป็นหลัก','เน้นรายได้ ตราสารหนี้บางส่วนต่ำกว่าระดับลงทุนได้'],
+ac:['SPDR MSCI All Country World ETF','eg','IE00B44Z5B48',1,'ix','หุ้นทั่วโลกตามดัชนี MSCI ACWI','ลงตามดัชนี ไม่คัดหุ้นเอง'],
+iv:['iShares Core S&P 500 ETF','eg','US4642872000',1,'ix','หุ้นใหญ่อเมริกาตามดัชนี S&P 500','ลงตามดัชนี'],
+sw:['iShares S&P 500 Swap ETF','eg','IE00BMTX1Y45',1,'ix','S&P 500 ผ่านสัญญาแลกเปลี่ยน (swap)','ได้ผลตอบแทนตามดัชนีโดยใช้อนุพันธ์ มีความเสี่ยงคู่สัญญา'],
+jp:['JPM US Research Enhanced Index (ESG) ETF','eg','',1,'ix','หุ้นอเมริกาแบบอิงดัชนี ปรับน้ำหนักเพิ่มเล็กน้อย','ใช้บทวิเคราะห์ปรับจากดัชนี และพิจารณา ESG'],
+sd:['iShares USD Short Duration Corp Bond ETF','bg','',1,'ix','หุ้นกู้ดอลลาร์อายุสั้น','อายุสั้น จึงไหวกับดอกเบี้ยน้อยกว่าหุ้นกู้อายุยาว'],
+clo:['iShares $ AAA CLO Active ETF','bg','',1,'ix','CLO เรตติ้ง AAA','CLO คือตราสารที่หนุนด้วยสินเชื่อบริษัทหลายราย'],
+inc:['กองทุนเปิด เอไอเอ อินคัม ฟันด์ (AIA-IC)','bt','',0,'th','พันธบัตรแบงก์ชาติและหุ้นกู้ไทย มี CLO ต่างประเทศเสริม','เป็นแกนตราสารหนี้ของกองผสมไทย'],
+es:['กองทุนเปิด เอไอเอ เอ็นแฮนซ์ เซท 50','et','',0,'th','หุ้นไทยขนาดใหญ่','หนักพลังงานและธนาคาร หุ้นใหญ่สุดคือ PTT, ADVANC, DELTA, GULF, AOT'],
+te:['กองทุนเปิด เอไอเอ ไทย อิควิตี้','et','',0,'th','หุ้นไทย','หนักพลังงานและธนาคาร หุ้นใหญ่สุดคือ PTT, DELTA, GULF, ADVANC, AOT'],
+td:['กองทุนเปิด เอไอเอ ไทย อิควิตี้ ดิสคัฟเวอรี่','et','',0,'th','หุ้นไทย','5 ตัวแรกใกล้เคียงกองหุ้นไทยอีกสองกอง ถือคู่กันจะซ้ำ'],
+st:['กองทุนเปิด เอไอเอ ตราสารหนี้ระยะสั้น','bt','',0,'th','พันธบัตรแบงก์ชาติและตั๋วระยะสั้น','พักเงิน ความผันผวนต่ำกว่ากองอื่นในทีม'],
+vy:['กองทุนรวมวายุภักษ์ หนึ่ง (ก.)','et','',0,'th','กองทุนรวมของไทย','ดูนโยบายจากหนังสือชี้ชวนของกองวายุภักษ์']};
+const MGR={"wq": "GMO", "nm": "Wellington", "sy": "BlackRock", "se": "Capital Group (Capital International)", "df": "BlackRock", "cb": "M&G", "fo": "", "ei": "Wellington", "an": "Voya (ค่าย Allianz GI)", "am": "Amundi", "fr": "Franklin Templeton", "ac": "State Street (SPDR)", "iv": "BlackRock (iShares)", "sw": "BlackRock (iShares)", "jp": "J.P. Morgan", "sd": "BlackRock (iShares)", "clo": "BlackRock (iShares)", "inc": "บลจ.เอไอเอ", "es": "บลจ.เอไอเอ", "te": "บลจ.เอไอเอ", "td": "บลจ.เอไอเอ", "st": "บลจ.เอไอเอ", "vy": "บลจ.กรุงไทย และ MFC"};
+const who=id=>MGR[id]?'บริหารโดย '+MGR[id]:'ยังไม่ยืนยันผู้บริหารพอร์ต';
+const TH5=(v)=>[['ปตท. (PTT)',v[0],'et'],['เดลต้า (DELTA)',v[1],'et'],['กัลฟ์ (GULF)',v[2],'et'],['แอดวานซ์ (ADVANC)',v[3],'et'],['ท่าอากาศยานไทย (AOT)',v[4],'et']];
+// [underlying id or direct security, %NAV]
+const H={
+ST:[['พันธบัตร ธปท. FRB182/69 งวด 16',26.21,'bt'],['พันธบัตร ธปท. FRB364/69 งวด 2',14.28,'bt'],['พันธบัตร ธปท. FRB182/69 งวด 13',6.94,'bt'],['ตั๋วแลกเงิน เอเซียเสริมกิจลีสซิ่ง',6.73,'bt'],['พันธบัตร ธปท. FRB183/69 งวด 17',6.53,'bt']],
+IC:[['พันธบัตร ธปท. FRB182/69 งวด 16',6.75,'bt'],['clo',5.54],['พันธบัตร ธปท. FRB182/69 งวด 13',4.58,'bt'],['หุ้นกู้ ทรู คอร์ปอเรชั่น',4.12,'bt'],['หุ้นกู้ ทรัสต์อสังหาฯ เฟรเซอร์ส',3.99,'bt']],
+DFI:[['df',84.74],['cb',8.22],['fo',6.94]],
+TCA:[['inc',53.94],['es',16.29],['te',13.34],['vy',8.92],['st',4.99]],
+ICA:[['inc',55.54],['vy',10.60],['es',5.66],['wq',5.46],['nm',5.43]],
+TMA:[['inc',34.40],['es',31.22],['te',25.38],['td',4.40],['vy',3.59]],
+IMA:[['inc',36.43],['wq',11.26],['nm',11.20],['es',10.78],['te',8.87]],
+GMSH:[['ac',23.06],['sd',18.07],['df',11.30],['nm',8.43],['cb',8.22]],
+GCA:[['df',35.88],['cb',28.55],['wq',8.71],['nm',8.69],['sy',6.07]],
+GMA:[['df',19.94],['wq',17.04],['nm',16.92],['cb',15.88],['sy',11.88]],
+'GMA-UH':[['df',19.74],['wq',16.90],['nm',16.68],['cb',15.69],['sy',11.75]],
+GAIF:[['ei',40.14],['an',30.53],['am',28.28],['fr',1.24]],
+TAA:[['es',45.28],['te',38.02],['inc',8.32],['td',7.21]],
+IAA:[['wq',17.67],['nm',17.57],['es',15.77],['te',12.96],['sy',12.30]],
+GAA:[['wq',25.87],['nm',25.67],['sy',18.14],['se',9.83],['df',4.87]],
+'GAA-UH':[['wq',25.39],['nm',25.14],['sy',17.63],['se',9.53],['df',4.76]],
+GEQ:[['ac',37.04],['nm',13.33],['sy',12.57],['wq',9.46],['sd',8.26]],
+ES50:[],
+TEQ:TH5([8.42,7.55,7.03,7.01,5.89]),
+THDIS:TH5([8.33,7.49,7.05,7.02,5.88]),
+US500:[['iv',77.87],['sw',20.98],['jp',2.53]],
+SEL:[['se',101.57]]};
+H.ES50=[['ปตท. (PTT)',8.94,'et'],['แอดวานซ์ (ADVANC)',7.51,'et'],['เดลต้า (DELTA)',7.41,'et'],['กัลฟ์ (GULF)',7.21,'et'],['ท่าอากาศยานไทย (AOT)',6.15,'et']];
+const ft=u=>!u[2]?'https://markets.ft.com/data/search?query='+encodeURIComponent(u[0].replace(/ (Z|ZDQ)$/,'')):u[3]?'https://markets.ft.com/data/search?query='+u[2]:'https://markets.ft.com/data/funds/tearsheet/summary?s='+u[2]+':USD';
+const link=u=>u[4]=='th'?u[0]:`<a href="${ft(u)}" target="_blank" rel="noopener">${u[0]}</a>`;
+function parts(k){return H[k].map(([id,v,c])=>U[id]?{id,u:U[id],n:link(U[id]),v,c:U[id][1]}:{n:id,v,c})}
+function holds(code){const k=code.replace('AIA-',''),P=parts(k),sum={};P.forEach(x=>sum[x.c]=(sum[x.c]||0)+x.v);
+ const tot=Object.values(sum).reduce((a,b)=>a+b,0),scale=tot>100?100/tot:1,ord=Object.entries(sum).sort((a,b)=>b[1]-a[1]);
+ return `<p class="row">กอง AIA-${k} จัดการโดย บลจ.เอไอเอ (ประเทศไทย)</p><div class="row"><strong>ส่วนใหญ่ลงไปที่ (เฉพาะ 5 อันดับแรก ณ 30 พ.ย. 2026)</strong><p class="lead">${CAT[ord[0][0]][0]} ${Math.min(ord[0][1],100).toFixed(0)}%</p>
+ <div class="bar">${ord.map(([c,v])=>`<i style="width:${v*scale}%;background:${CAT[c][1]}"></i>`).join('')}</div>
+ <ul class="key">${ord.map(([c,v])=>`<li><span style="background:${CAT[c][1]}"></span>${CAT[c][0]} ${v.toFixed(1)}%</li>`).join('')}${tot<99?`<li><span style="background:var(--line)"></span>อื่นๆ นอก 5 อันดับ ${(100-tot).toFixed(1)}%</li>`:''}</ul>
+ <ul class="hold">${P.map(x=>`<li><span>${x.n}${x.u?`<br><small><strong>${who(x.id)}</strong>${x.u[5]}</small>`:''}</span><b>${x.v.toFixed(2)}%</b></li>`).join('')}</ul></div>`}
+let pick=['AIA-TMA','AIA-GMA','AIA-GAIF'];
+function inside(keep){
+ const t=$('it').value,r=$('ir').value,p=$('ip').value;
+ const a=F.filter(f=>(!t||f.t===t)&&(!r||f.r===r)&&(!p||(/[lg]/.test(f.fl)===(p==='y'))));
+ const codes=a.map(f=>f.c),used=[];
+ if(!keep){
+ pick=pick.map(c=>{if(codes.includes(c)&&!used.includes(c)){used.push(c);return c}return null});
+ pick=pick.map(c=>{if(c!==null)return c;const n=codes.find(x=>!used.includes(x)&&!pick.includes(x))||'';if(n)used.push(n);return n});
+ }
+ $('ipick').innerHTML=pick.map((c,i)=>`<label>กองที่ ${i+1} <select data-p="${i}"><option value="">เลือกชื่อกอง</option>${F.map(f=>`<option ${f.c===c?'selected':''}>${f.c}</option>`).join('')}</select></label>`).join('');
+ $('icount').textContent=`ตรงเงื่อนไข ${a.length} กอง`;
+ $('three').innerHTML=pick.map(c=>`<div class="card${c?'':' empty'}">${c?`<h3>${c}</h3>${holds(c)}`:'<p>เลือกชื่อกองจากแถบด้านบน</p>'}</div>`).join('');
+ const n={};[...new Set(pick.filter(Boolean))].forEach(c=>H[c.slice(4)].forEach(x=>(n[x[0]]=n[x[0]]||[]).push(c.slice(4))));
+ const d=Object.entries(n).filter(([,v])=>v.length>1);
+ $('dup').hidden=pick.filter(Boolean).length<2;
+ $('dup').textContent=d.length?'ถือซ้ำกันใน 5 อันดับแรก: '+d.map(([id,v])=>`${U[id]?U[id][0]:id} (${v.join(', ')})`).join(' | '):'3 กองนี้ไม่มีรายการซ้ำกันใน 5 อันดับแรก'}
+function route(){const ids=['compare','inside','all','habits'];let h=location.hash.slice(1);if(!ids.includes(h))h='compare';
+ ids.forEach(i=>$(i).hidden=i!=h);$('team').hidden=h!='compare';document.querySelector('header').hidden=h!='compare';
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+const by=c=>F.find(f=>f.c===c);
+const COL={[BT]:'#14213d',[BG]:'#2f7fc1',[ET]:'#e8a800',[EG]:'#a83279','ตราสารหนี้ เน้นในประเทศ':'#14213d'};
+const fin=c=>'https://www.finnomena.com/fund/'+c;
+const FX={u:'ไม่ป้องกันความเสี่ยงค่าเงิน',f:'ป้องกันทั้งหมด (fully hedged)',d:'ป้องกันตามดุลยพินิจผู้จัดการกอง',n:'เน้นสินทรัพย์ไทย'};
+const fx=f=>f.fl.includes('u')?'u':f.c==='AIA-IC'?'f':f.r==='th'?'n':'d';
+const REG={th:'ไทย',mix:'ไทย + ต่างประเทศ',gl:'ต่างประเทศ'};
+const marks=f=>(f.fl.includes('s')?' ★':'')+(f.fl.includes('u')?' $':'')+(/[lg]/.test(f.fl)?' 🔒':'');
+let sel=['AIA-TMA','AIA-GMA','AIA-US500'];
+try{const s=JSON.parse(localStorage.getItem('twf-sel'));if(Array.isArray(s)&&s.length===3&&s.every(c=>!c||by(c)))sel=s}catch(e){}
+
+function toggle(c){const i=sel.indexOf(c);if(i>-1)sel[i]='';else{const e=sel.indexOf('');if(e>-1)sel[e]=c;else{sel.shift();sel.push(c)}}draw()}
+
+function pitch(){
+ const Z=[['กองหลัง','ตราสารหนี้ เน้นตั้งรับ',f=>f.t==='b'],['กองกลาง','กองผสม รุกได้รับได้',f=>f.t==='m'&&f.k<6],['กองหน้า','หุ้นเป็นหลัก เน้นเกมรุก',f=>f.k===6]];
+ const R=[['th','ไทย'],['gl','เทศ'],['mix','ผสม']];
+ $('pitch').innerHTML=`<div class="rlab"><div></div>${R.map(([,n])=>`<div class="band">${n}</div>`).join('')}</div>`+Z.map(([n,d,fn])=>`<div class="zone"><h3>${n}<small>${d}</small></h3>${R.map(([r,rn])=>`<div class="band" data-r="${rn}"><div class="players">${F.filter(f=>fn(f)&&f.r===r).map(f=>`<button class="pl" data-c="${f.c}" aria-pressed="${sel.includes(f.c)}">${f.c.slice(4)}<i>${marks(f)}</i></button>`).join('')}</div></div>`).join('')}</div>`).join('')}
+
+function alloc(f){
+ if(!f.al)return '<div class="row"><strong>สัดส่วนสินทรัพย์</strong>คู่มือไม่ได้ระบุ ดูใน factsheet</div>';
+ return `<div class="row"><strong>สัดส่วนหลัก</strong><div class="bar">${f.al.map(([n,v])=>`<div style="width:${v}%;background:${COL[n]}" title="${n} ${v}%"></div>`).join('')}</div><ul class="key">${f.al.map(([n,v])=>`<li><span style="background:${COL[n]}"></span>${n} ${v}%</li>`).join('')}</ul></div>`}
+
+function cmp(){
+ $('cmp').innerHTML=sel.map((c,i)=>{const f=by(c);
+ const opt=`<select data-i="${i}" aria-label="เลือกกองที่ ${i+1}"><option value="">เลือกกองทุน</option>${F.map(x=>`<option ${x.c===c?'selected':''}>${x.c}</option>`).join('')}</select>`;
+ if(!f)return `<div class="card empty">${opt}<p>เลือกกองจากช่องนี้ หรือแตะชื่อกองในสนาม</p></div>`;
+ const elig=f.fl.includes('g')?'เฉพาะบางแบบประกัน: คู่มือระบุ AIA Elite Income Prestige และข่าว ธ.ค. 2026 ระบุ AIA Premier Income ใช้กองนี้ด้วย':f.fl.includes('l')?'เฉพาะ AIA Infinite Wealth Prestige / Infinite Gift Prestige (บางหน้าของคู่มือรวม Exclusive Wealth Prestige)':'ตามแบบประกันยูนิตลิงค์ที่รองรับ';
+ return `<div class="card">${opt}<p class="row">${f.d}</p>
+ <div class="row"><strong>ความเสี่ยงระดับ ${f.k} จาก 8</strong><div class="meter">${[1,2,3,4,5,6,7,8].map(n=>`<b class="${n<=f.k?'on':''}"></b>`).join('')}</div></div>
+ ${alloc(f)}
+ <div class="row"><strong>ลงทุนที่ไหน</strong>${REG[f.r]}</div>
+ <div class="row"><strong>ค่าเงิน</strong>${FX[fx(f)]}</div>
+ <div class="row"><strong>เหมาะกับใคร</strong>${f.w}</div>
+ <div class="row"><strong>เงื่อนไขการเลือก</strong>${elig}</div>
+ ${f.fl.includes('x')?'<div class="warn">คู่มือระบุสัดส่วนกองนี้ไม่ตรงกัน: หน้า 1 เขียนตราสารหนี้ 70 / หุ้น 30 ส่วนหน้าพอร์ตแนะนำเขียน 40 / 60 ตรวจ factsheet ก่อนใช้</div>':''}
+ ${holds(f.c)}
+ <p class="row"><a class="btn" href="${fin(f.c)}" target="_blank" rel="noopener">ดูกราฟ ${f.c}</a></p></div>`}).join('')}
+
+function list(){
+ const q=$('q').value.trim().toLowerCase(),t=$('ft').value,r=$('fr').value,h=$('fh').value,n=$('fs').value;
+ const inS=f=>n===''||S[n][2].includes(f.c.slice(4));
+ const a=F.filter(f=>(!t||f.t===t)&&(!r||f.r===r)&&(!h||fx(f)===h)&&inS(f)&&(!q||(f.c+f.l+f.d).toLowerCase().includes(q)));
+ $('list').innerHTML=a.length?a.map(f=>`<div class="f"><h3>${f.c}${marks(f)}</h3><span class="risk">เสี่ยง ${f.k}</span><p><strong>${f.l}</strong><br>${f.d}<br><small>${REG[f.r]} · ${FX[fx(f)]}</small></p><div class="acts2"><button class="mini" data-c="${f.c}">${sel.includes(f.c)?'เอาออก':'เทียบ'}</button><a href="${fin(f.c)}" target="_blank" rel="noopener">กราฟ</a></div><details data-d="${f.c}"><summary>ดูกองแม่และไส้ใน</summary><div class="card"></div></details></div>`).join(''):'<div class="f"><p>ไม่พบกองที่ตรงเงื่อนไข ลองล้างตัวกรอง</p></div>';
+ ports(n,a)}
+function detail(code){const k=code.replace('AIA-','');
+ return holds(code)+H[k].filter(x=>U[x[0]]).map(([id])=>{const u=U[id];return `<p class="row"><strong>${link(u)}</strong>${who(id)}<br>${u[5]}<br>โฟกัส: ${u[6]}</p>`}).join('')}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.d&&d.open)d.querySelector('.card').innerHTML=detail(d.dataset.d)},true);
+
+const S=[['น้อยกว่า 15','ความเสี่ยงต่ำ',['TCA','ICA']],['15 ถึง 21','ปานกลางค่อนข้างต่ำ',['TCA','ICA']],['22 ถึง 29','ปานกลางค่อนข้างสูง',['TMA','IMA','GMSH']],['30 ถึง 36','ความเสี่ยงสูง',['TAA','IAA','GEQ']],['37 ขึ้นไป','ความเสี่ยงสูงมาก',['TAA','IAA','GEQ']]];
+function ports(n,a){
+ $('portbox').hidden=n==='';if(n==='')return;
+ const P=S[n][2].map(x=>by('AIA-'+x)).filter(f=>a.includes(f));
+ $('porth').textContent=`ตัวอย่างพอร์ตคะแนน ${S[n][0]}: ${S[n][1]}`;
+ $('ports').innerHTML=P.length?P.map(f=>{let t=0;const g=f.al.map(([m,v])=>`${COL[m]} ${t}% ${t+=v}%`).join(',');
+ return `<div class="card"><h3>${f.c}</h3><p class="row">${REG[f.r]}</p><div class="donut" style="background:conic-gradient(${g})" role="img" aria-label="${f.al.map(y=>y.join(' ')+'%').join(', ')}"></div>${alloc(f)}</div>`}).join(''):'<p>ไม่มีพอร์ตตัวอย่างที่ตรงกับตัวกรองอื่น</p>'}
+$('fs').innerHTML+=S.map((x,i)=>`<option value="${i}">คะแนน ${x[0]}</option>`).join('');
+
+const L=[[35.5,19.3,18.8,5.8,0],[22.7,11,2.6,0,0]];
+function loss(m){$('loss').innerHTML=L[m].map((v,i)=>`<div><b>${v}%</b><i style="height:${v*3.6}px"></i><span>${[1,5,10,15,20][i]} ปี</span></div>`).join('');
+const n=['หุ้นไทย','หุ้นโลก'][m],z=L[m].indexOf(0);
+$('losssay').textContent=`${n}: ถือ 1 ปี ขาดทุนราว ${Math.round(L[m][0])} ใน 100 ครั้ง ถ้าถือ ${[1,5,10,15,20][z]} ปีขึ้นไป ข้อมูลในอดีตยังไม่เคยขาดทุน`}
+
+function draw(){pitch();cmp();list();try{localStorage.setItem('twf-sel',JSON.stringify(sel))}catch(e){}}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){toggle(c.dataset.c);return}
+ const m=e.target.closest('[data-m]');if(m){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b===m));loss(+m.dataset.m)}});
+document.addEventListener('change',e=>{if(e.target.dataset.i!=null){sel[+e.target.dataset.i]=e.target.value;draw()}else if(e.target.dataset.p!=null){pick[+e.target.dataset.p]=e.target.value;inside(true)}else if(e.target.closest('#ifil'))inside();else if(e.target.closest('#afil'))list()});
+$('q').addEventListener('input',list);
+$('copy').addEventListener('click',()=>{const t=sel.filter(Boolean).join(', ');if(!t){$('copied').textContent='ยังไม่ได้เลือกกอง';return}
+ navigator.clipboard.writeText(t).then(()=>$('copied').textContent='คัดลอกแล้ว: '+t,()=>$('copied').textContent='คัดลอกไม่ได้ ใช้รหัสนี้: '+t)});
+draw();loss(0);inside();route();
+</script>
+<script>
+(function(){
+  var rows=document.querySelectorAll('.tbl tbody tr');
+  function pick(r){r.setAttribute('aria-selected',r.classList.toggle('hl'))}
+  rows.forEach(function(r){r.tabIndex=0;r.setAttribute('aria-selected','false');
+    r.addEventListener('click',function(){if(!String(window.getSelection()))pick(r)});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(r)}})});
+})();
+</script>
+
+</body>
+</html>
