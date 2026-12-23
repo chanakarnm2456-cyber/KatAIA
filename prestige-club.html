@@ -121,7 +121,7 @@ table{font-size:16px}
 <select id="cat" aria-label="หมวด"></select>
 <select id="loc" aria-label="พื้นที่"></select>
 <input id="q" type="search" placeholder="ค้นหา เช่น วัคซีน นวด สนามบิน" aria-label="ค้นหาสิทธิ์">
-<select id="sort" aria-label="เรียงลำดับ"><option value="">เรียงตามหมวด</option><option value="a">เครดิตน้อยไปมาก</option><option value="d">เครดิตมากไปน้อย</option></select>
+<select id="sort" aria-label="เรียงลำดับ"><option value="a">เครดิตน้อยไปมาก</option><option value="d">เครดิตมากไปน้อย</option><option value="">เรียงตามหมวด</option></select>
 </div>
 <div class="split"><div>
 <p id="count" class="mu" aria-live="polite"></p>
@@ -246,8 +246,9 @@ const ICON={"gender-female": "<path d=\"M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" />
 const IC="stethoscope dna vaccine dental body-scan brain first-aid-kit wave-sine physotherapist bone clipboard-heart lungs bone heartbeat sun virus activity-heartbeat heart-rate-monitor lungs ruler-measure pill microscope shield-plus gender-female armchair car steering-wheel plane-departure plane-arrival nurse school vaccine scale user-search bath massage shoe-off massage mood-smile flower barbell swimming yoga horse sofa movie golf golf device-tv sailboat".split(" ");
 const svg=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const TIERS=[["all","ดูทั้งหมด",0],["Classic","คลาสสิก",4,"#5a3b2b"],["Silver","ซิลเวอร์",16,"#6d6f73"],["Gold","โกลด์",40,"#8a7133"],["Platinum","แพลทินัม",60,"#2f3843"]];
-const S={tier:"all",cat:"",loc:"",q:"",sort:"",cart:{},log:[],open:false};
+const S={tier:"all",cat:"",loc:"",q:"",sort:"a",cart:{},log:[],open:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem("pc69")||"{}"));S.q="";S.open=false}catch(e){}
+S.sort="a";
 const $=id=>document.getElementById(id);
 const tier=()=>TIERS.find(t=>t[0]===S.tier)||TIERS[0];
 const spent=()=>S.log.reduce((n,r)=>n+r.cr,0);
