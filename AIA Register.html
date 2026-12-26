@@ -51,6 +51,8 @@ legend{font-family:var(--display);font-weight:500;font-size:17px;padding:0 8px;c
 legend::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .full{grid-column:1/-1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+@media (max-width:680px){.grid3{grid-template-columns:1fr}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
 .f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
 label,.lab{font-size:14px;font-weight:500;color:var(--ink)}
@@ -120,8 +122,11 @@ footer small{display:block;color:#93a1bf;margin-top:4px}
   <div class="grid">
     <div class="f full" data-f="name"><label class="req" for="name">ชื่อ นามสกุล (ภาษาไทย)</label><input id="name" name="name" autocomplete="name" placeholder="ตามบัตรประชาชน"><span class="err">กรุณากรอกชื่อ นามสกุล</span></div>
     <div class="f full" data-f="name_en"><label class="req" for="name_en">ชื่อ นามสกุล (ภาษาอังกฤษ)</label><input id="name_en" name="name_en" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="ตามบัตรประชาชน"><span class="err">กรุณากรอกชื่อ นามสกุล เป็นตัวอักษรภาษาอังกฤษ</span></div>
-    <div class="f" data-f="dob"><label class="req" for="dob">วันเกิด</label><input id="dob" name="dob" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538"><span class="err">วันเกิดไม่ถูกต้อง พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538</span></div>
-    <div class="f" data-f="cid"><label class="req" for="cid">เลขที่บัตรประชาชน</label><input id="cid" name="cid" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="x-xxxx-xxxxx-xx-x"><span class="err">เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก</span></div>
+    <div class="full grid3">
+      <div class="f" data-f="dob"><label class="req" for="dob">วันเกิด</label><input id="dob" name="dob" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="เช่น 06-01-2538"><span class="err">วันเกิดไม่ถูกต้อง พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538</span></div>
+      <div class="f" data-f="cid"><label class="req" for="cid">เลขที่บัตรประชาชน</label><input id="cid" name="cid" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="x-xxxx-xxxxx-xx-x"><span class="err">เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก</span></div>
+      <div class="f" data-f="cid_exp"><label class="req" for="cid_exp">วันที่บัตรหมดอายุ</label><input id="cid_exp" name="cid_exp" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="เช่น 06-01-2573"><span class="err">วันที่ไม่ถูกต้อง หรือบัตรหมดอายุแล้ว พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2573</span></div>
+    </div>
     <div class="f" data-f="occupation"><label class="req" for="occupation">อาชีพ</label><input id="occupation" name="occupation" autocomplete="organization-title"><span class="err">กรุณากรอกอาชีพ</span></div>
     <div class="f" data-f="income"><label class="req" for="income">รายได้เฉลี่ยต่อปี (บาท)</label><input id="income" name="income" inputmode="numeric" placeholder="เช่น 600,000"><span class="err">กรุณากรอกรายได้เฉลี่ยต่อปี</span></div>
   </div>
@@ -274,12 +279,20 @@ footer small{display:block;color:#93a1bf;margin-top:4px}
       el.value=o;
     });
   }
-  dateMask($("dob"));dateMask($("sp_dob"));
+  dateMask($("dob"));dateMask($("sp_dob"));dateMask($("cid_exp"));
   function dateOk(s){
     var m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(s); if(!m) return false;
     var dd=+m[1],mm=+m[2],y=+m[3]-543,t=new Date(y,mm-1,dd);
     if(y<1900||t.getFullYear()!==y||t.getMonth()!==mm-1||t.getDate()!==dd) return false;
     return t<=new Date();
+  }
+
+  function dateNotExpired(s){
+    var m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(s); if(!m) return false;
+    var dd=+m[1],mm=+m[2],y=+m[3]-543,t=new Date(y,mm-1,dd);
+    if(t.getFullYear()!==y||t.getMonth()!==mm-1||t.getDate()!==dd) return false;
+    var today=new Date(); today.setHours(0,0,0,0);
+    return t>=today;
   }
 
   // ID card formatting + checksum
@@ -335,6 +348,7 @@ footer small{display:block;color:#93a1bf;margin-top:4px}
     bad.push(setBad("dob",!dateOk(val("dob"))));
     bad.push(setBad("sp_dob",!!val("sp_dob")&&!dateOk(val("sp_dob"))));
     bad.push(setBad("cid",!cidOk(val("cid"))));
+    bad.push(setBad("cid_exp",!dateNotExpired(val("cid_exp"))));
     bad.push(setBad("occupation",!val("occupation")));
     bad.push(setBad("income",!digits(val("income"))));
     bad.push(setBad("phone",digits(val("phone")).length<9));
@@ -377,7 +391,7 @@ footer small{display:block;color:#93a1bf;margin-top:4px}
     if(!validate1()){show(1);firstBad();return}
     if(!validate2()){firstBad();return}
     var d={
-      name:val("name"),name_en:val("name_en"),dob:fmtDate(val("dob")),cid:val("cid"),occupation:val("occupation"),income:digits(val("income")),
+      name:val("name"),name_en:val("name_en"),dob:fmtDate(val("dob")),cid:val("cid"),cid_exp:val("cid_exp"),occupation:val("occupation"),income:digits(val("income")),
       phone:val("phone"),email:val("email"),addr_id:val("addr_id"),addr_now:val("addr_now"),addr_work:val("addr_work"),
       sp_name:val("sp_name"),sp_dob:val("sp_dob")?fmtDate(val("sp_dob")):"",
       bank:val("bank"),acct:digits(val("acct")),
