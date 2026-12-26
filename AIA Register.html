@@ -125,7 +125,7 @@ footer small{display:block;color:#93a1bf;margin-top:4px}
     <div class="full grid3">
       <div class="f" data-f="dob"><label class="req" for="dob">วันเกิด</label><input id="dob" name="dob" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="เช่น 06-01-2538"><span class="err">วันเกิดไม่ถูกต้อง พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2538</span></div>
       <div class="f" data-f="cid"><label class="req" for="cid">เลขที่บัตรประชาชน</label><input id="cid" name="cid" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="x-xxxx-xxxxx-xx-x"><span class="err">เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก</span></div>
-      <div class="f" data-f="cid_exp"><label class="req" for="cid_exp">วันที่บัตรหมดอายุ</label><input id="cid_exp" name="cid_exp" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="เช่น 06-01-2573"><span class="err">วันที่ไม่ถูกต้อง หรือบัตรหมดอายุแล้ว พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2573</span></div>
+      <div class="f" data-f="cid_exp"><label class="req" for="cid_exp">วันที่บัตรหมดอายุ</label><input id="cid_exp" name="cid_exp" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="เช่น 06-01-2573"><label class="choice" for="cid_life" style="min-height:0;padding:6px 12px;margin:0;font-size:14px"><input type="checkbox" id="cid_life"> บัตรไม่มีวันหมดอายุ (ตลอดชีพ)</label><span class="err">วันที่ไม่ถูกต้อง หรือบัตรหมดอายุแล้ว พิมพ์เป็น วัน-เดือน-ปี พ.ศ. เช่น 06-01-2573</span></div>
     </div>
     <div class="f" data-f="occupation"><label class="req" for="occupation">อาชีพ</label><input id="occupation" name="occupation" autocomplete="organization-title"><span class="err">กรุณากรอกอาชีพ</span></div>
     <div class="f" data-f="income"><label class="req" for="income">รายได้เฉลี่ยต่อปี (บาท)</label><input id="income" name="income" inputmode="numeric" placeholder="เช่น 600,000"><span class="err">กรุณากรอกรายได้เฉลี่ยต่อปี</span></div>
@@ -287,7 +287,15 @@ footer small{display:block;color:#93a1bf;margin-top:4px}
     return t<=new Date();
   }
 
+  $("cid_life").addEventListener("change",function(){
+    var on=$("cid_life").checked;
+    $("cid_exp").readOnly=on;
+    $("cid_exp").value=on?"ตลอดชีพ":"";
+    $("cid_exp").maxLength=on?20:10;
+    setBad("cid_exp",false);
+  });
   function dateNotExpired(s){
+    if($("cid_life").checked) return true;
     var m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(s); if(!m) return false;
     var dd=+m[1],mm=+m[2],y=+m[3]-543,t=new Date(y,mm-1,dd);
     if(t.getFullYear()!==y||t.getMonth()!==mm-1||t.getDate()!==dd) return false;
